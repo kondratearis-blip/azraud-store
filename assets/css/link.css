@@ -1,0 +1,458 @@
+/* AZRAUD STORE — страница-визитка, стиль v3 «Ночь» (спецификация specs/004-night-style).
+   Как у breaking.store v5: тёмная основа, огромное имя магазина в две строки, объект в центре поверх имени, пилюли.
+   У нас: имя AZRAUD / STORE шрифтом 'AZ Wide', вместо планеты — человек в вещи магазина с тёплым свечением.
+   ≥ 901 px — один кадр без прокрутки; ≤ 900 px — прокрутка, меню на весь экран с размытием.
+   Появление — CSS-ключевые кадры .appear--* по шкале задержек (--delay в разметке); is-in ставит link.js.
+   Вещи и людей на фото не трогаем: никаких фильтров цвета, только мягкое растворение нижнего края вырезки. */
+
+:root {
+  /* палитра «Ночь» */
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --line: rgba(255, 255, 255, .12);
+  --line-2: rgba(255, 255, 255, .24);
+  --text: #f3f2ef;
+  --muted: #a5a49f;            /* 7,9:1 на фоне */
+  --accent: #ff6a3d;           /* звезда бейджа и точка статуса — скупо */
+  --glow: #3a332c;             /* тёплое свечение за фигурой */
+
+  --sans: 'AZ Sans', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'AZ Serif', Georgia, 'Times New Roman', serif;
+  --wide: 'AZ Wide', 'Arial Black', sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* ширина слова AZRAUD в кеглях 'AZ Wide' 900 — по ней огромное имя подгоняется под ширину экрана */
+  --name-k: 5.45;
+
+  /* токены брифа; по умолчанию — ПК 1280–1599 */
+  --logo: 16px; --mark: 22px;
+  --nav: 14px; --nav-h: 40px; --nav-pad: 0 16px; --nav-gap: 8px;
+  --btn: 14px; --btn-h: 42px; --btn-pad: 0 20px;
+  --hero-btn: 44px;
+  --h1: 54px; --lede: 16px; --badge: 13px; --badge-pad: 8px 13px; --stat: 14px;
+  --header-y: 24px; --header-x: 48px;
+  --stats-x: 80px; --stats-y: 36px;
+  --copy: 900px; --lede-max: 460px; --hero-gap: 56px;
+  --badge-mb: 20px; --lede-mt: 18px; --actions-mt: 24px; --actions-gap: 12px;
+  --icon: 20px; --icon-wide-w: 42px; --icon-wide-h: 22px;
+}
+
+/* ================================================================ токены по ширине и высоте (таблица брифа) */
+@media (min-width: 1600px) {
+  :root {
+    --logo: 17px; --mark: 24px; --nav: 15px; --nav-h: 44px; --nav-pad: 0 20px;
+    --btn: 15px; --btn-h: 44px; --hero-btn: 48px;
+    --h1: 64px; --lede: 18px; --badge: 13.5px; --stat: 15px;
+    --header-y: 28px; --header-x: 64px; --stats-x: 96px; --stats-y: 44px;
+    --copy: 980px; --lede-max: 540px;
+    --badge-mb: 26px; --lede-mt: 22px; --actions-mt: 30px; --actions-gap: 12px;
+    --icon: 22px; --icon-wide-w: 45px; --icon-wide-h: 24px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --logo: 18px; --mark: 26px; --nav: 16px; --nav-h: 48px; --nav-gap: 10px; --nav-pad: 0 22px;
+    --btn: 16px; --btn-h: 48px; --btn-pad: 0 22px; --hero-btn: 52px;
+    --h1: 76px; --lede: 20px; --badge: 14.5px; --badge-pad: 10px 15px; --stat: 16px;
+    --header-y: 32px; --header-x: 80px; --stats-x: 120px; --stats-y: 52px;
+    --copy: 1120px; --lede-max: 620px;
+    --icon-wide-w: 48px; --icon-wide-h: 26px;
+  }
+}
+@media (min-width: 2560px) {
+  :root { --h1: 88px; --lede: 22px; --header-x: 120px; --stats-x: 160px; --copy: 1280px; --lede-max: 680px; }
+}
+@media (min-width: 901px) and (max-width: 1279.98px) {
+  :root {
+    --logo: 15px; --mark: 20px; --nav: 13px; --nav-h: 36px; --nav-pad: 0 14px;
+    --btn: 13px; --btn-h: 38px; --btn-pad: 0 16px; --hero-btn: 40px;
+    --h1: 42px; --lede: 15px; --badge: 12px; --stat: 12.5px;
+    --header-y: 16px; --header-x: 28px; --stats-x: 36px; --stats-y: 28px;
+    --hero-gap: 64px; --copy: 760px; --lede-max: 440px;
+    --badge-mb: 16px; --lede-mt: 14px; --actions-mt: 20px;
+    --icon-wide-w: 38px; --icon-wide-h: 20px;
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  :root { --header-y: 14px; --stats-y: 24px; --hero-gap: 48px; --h1: 40px; --badge-mb: 12px; --lede-mt: 12px; --actions-mt: 16px; }
+}
+@media (min-width: 901px) and (max-height: 720px) {
+  :root { --h1: 34px; --lede: 14px; --hero-gap: 32px; --stats-y: 18px; --nav-h: 30px; --btn-h: 34px; --hero-btn: 36px; --badge-mb: 8px; }
+}
+
+/* ================================================================ основа */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+p, ul, h1 { margin: 0; }
+button { font: inherit; color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+#actions:focus { outline: none; }
+
+.skip {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--bg); text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.skip:focus { top: calc(12px + env(safe-area-inset-top)); }
+
+/* ПК: ровно один кадр без прокрутки */
+html, body { height: 100%; overflow: hidden; }
+.page {
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; overflow: hidden;
+}
+.main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+
+/* ================================================================ шапка: логотип · пилюли меню · WhatsApp */
+.header {
+  position: relative; flex: none;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  padding: var(--header-y) var(--header-x);
+}
+.logo {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  text-decoration: none; white-space: nowrap;
+  font: 800 var(--logo)/1 var(--wide); letter-spacing: .02em;
+}
+.logo-mark { width: var(--mark); height: var(--mark); fill: var(--text); flex: none; }
+.logo-store { font-weight: 300; color: var(--muted); }
+
+.nav { display: flex; align-items: center; gap: var(--nav-gap); }
+.nav-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35em;
+  height: var(--nav-h); padding: var(--nav-pad);
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03);
+  text-decoration: none; white-space: nowrap;
+  font: 500 var(--nav)/1 var(--sans); letter-spacing: .01em;
+  transition: background-color .25s, border-color .25s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, .08); border-color: var(--line-2); }
+.nav-arrow { font-size: .85em; color: var(--muted); }
+.nav-link--extra { display: none; }
+
+/* светлая пилюля в шапке */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--btn-h); padding: var(--btn-pad);
+  border-radius: 999px; background: var(--text); color: var(--bg);
+  text-decoration: none; white-space: nowrap;
+  font: 500 var(--btn)/1 var(--sans); letter-spacing: .01em;
+  transition: background-color .25s;
+}
+.btn:hover { background: #fff; }
+.header-cta { justify-self: end; }
+
+/* бургер: виден только на 900 px и уже */
+.burger {
+  display: none; position: relative; flex: none;
+  width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--line-2); border-radius: 50%; background: rgba(255, 255, 255, .03); cursor: pointer;
+}
+.burger span {
+  position: absolute; left: 15px; right: 15px; height: 1.6px; border-radius: 2px; background: var(--text);
+  transition: transform .3s var(--ease);
+}
+.burger span:first-child { top: calc(50% - 4px); }
+.burger span:last-child { top: calc(50% + 2.5px); }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.menu-backdrop { display: none; }
+
+/* ================================================================ первый экран */
+.hero {
+  position: relative; isolation: isolate;
+  flex: 1 1 auto; min-height: 0;
+  container-type: size;
+  display: flex; align-items: flex-end;
+  padding: 0 var(--header-x) var(--hero-gap);
+  /* кегль огромного имени: по ширине экрана, но не выше 30% высоты первого экрана (иначе наедет на текст) */
+  --name: min(calc((100cqw - 2 * var(--header-x)) / var(--name-k)), 34cqh);
+  --photo-top: calc(var(--name) * .36);
+}
+
+/* огромное имя: вторая строка растянута по ширине первой */
+.hero-name {
+  position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--name) * .02);
+  display: grid; width: max-content; margin: 0 auto;
+  font: 900 var(--name)/.86 var(--wide); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+  color: var(--text);
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+.hero-name-line { display: block; }
+.hero-name-line--spread { display: flex; justify-content: space-between; }
+
+/* фигура: тёплое свечение за спиной (под именем), сама вырезка — над именем */
+.hero-figure { position: absolute; inset: 0; pointer-events: none; }
+.hero-figure::before {
+  content: ''; position: absolute; z-index: 0;
+  left: 0; right: 0; margin: 0 auto; top: calc(var(--photo-top) - 4cqh);
+  width: min(78cqw, 120cqh); height: 104cqh;
+  background: radial-gradient(closest-side, var(--glow) 0%, rgba(58, 51, 44, .55) 48%, rgba(58, 51, 44, 0) 100%);
+}
+.hero-photo {
+  position: absolute; z-index: 2;
+  top: var(--photo-top); left: 0; right: 0; margin: 0 auto;
+  height: calc(100% - var(--photo-top)); width: auto; max-width: none;
+  transform-origin: 50% 75%;
+  /* вырезка обрезана по бёдрам — нижний край растворяется в фоне */
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 99%);
+}
+
+/* текст первого экрана: слева бейдж, заголовок, подводка; справа пилюли (как подвал первого экрана breaking) */
+.hero-copy {
+  position: relative; z-index: 3;
+  display: grid; width: 100%;
+  grid-template-columns: minmax(0, var(--lede-max)) auto; justify-content: space-between; align-items: end;
+  grid-template-areas: "badge ." "title ." "lede actions";
+  column-gap: 32px;
+}
+.badge {
+  grid-area: badge; justify-self: start;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: var(--badge-mb); padding: var(--badge-pad);
+  border: 1px solid var(--line-2); border-radius: 999px; background: rgba(20, 20, 22, .82);  /* плотная подложка: бейдж может лечь на край куртки */
+  font: 500 var(--badge)/1.2 var(--sans); letter-spacing: .02em; white-space: nowrap;
+}
+.badge-star { width: 1.2em; height: 1.2em; flex: none; fill: var(--accent); }
+
+.headline { grid-area: title; font: 500 var(--h1)/1 var(--sans); letter-spacing: -.025em; }
+/* каждая строка — неразрывный блок с обрезкой: строка выезжает снизу из-под маски */
+.headline-line { display: block; overflow: hidden; white-space: nowrap; padding: 0 .08em .12em 0; margin-bottom: -.12em; }
+.headline-line > span { display: block; }
+.headline em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.14em; line-height: .9; letter-spacing: -.01em; }
+
+.lede {
+  grid-area: lede; max-width: var(--lede-max); margin-top: var(--lede-mt);
+  font: 400 var(--lede)/1.5 var(--sans); color: var(--muted); text-wrap: pretty;
+}
+
+.hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--actions-gap); }
+.hero-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: var(--hero-btn); padding: 0 22px;
+  border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font: 500 var(--btn)/1 var(--sans); letter-spacing: .01em;
+  transition: background-color .25s, border-color .25s;
+  touch-action: manipulation;
+}
+.hero-btn--light { background: var(--text); color: var(--bg); padding-right: calc((var(--hero-btn) - var(--icon-wide-h)) / 2); }
+.hero-btn--light:hover { background: #fff; }
+.hero-btn-icon { width: var(--icon-wide-w); height: var(--icon-wide-h); flex: none; transition: transform .35s var(--ease); }
+.hero-btn-icon rect { fill: var(--bg); }
+.hero-btn-icon path { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero-btn--light:hover .hero-btn-icon { transform: translateX(3px); }
+.hero-btn--ghost { border: 1px solid var(--line-2); background: rgba(255, 255, 255, .03); color: var(--text); }
+.hero-btn--ghost:hover { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .08); }
+
+/* ================================================================ цифры-факты внизу экрана */
+.stats {
+  flex: none; list-style: none;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px;
+  padding: calc(var(--stats-y) * .55) var(--stats-x) var(--stats-y);
+  border-top: 1px solid var(--line);
+  font-size: var(--stat); line-height: 1.4;
+}
+.stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .55em; white-space: nowrap; }
+.stat-key { color: var(--muted); }
+.stat-value { font-weight: 500; }
+.status { display: inline-flex; align-items: baseline; gap: .5em; margin-left: .45em; color: var(--muted); }
+.status[hidden] { display: none; }
+.status-dot {
+  align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  animation: pulse 2.4s ease-out infinite;
+}
+.status.is-closed .status-dot { background: var(--muted); animation: none; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 106, 61, .45); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(255, 106, 61, 0); }
+}
+
+/* ================================================================ ПК 901–1279: кнопки под подводкой, фигура правее центра */
+@media (min-width: 901px) and (max-width: 1279.98px) {
+  .hero-copy {
+    grid-template-columns: minmax(0, var(--lede-max));
+    grid-template-areas: "badge" "title" "lede" "actions";
+  }
+  .hero-actions { margin-top: var(--actions-mt); }
+  .hero-photo { left: 34%; right: 0; }
+  .hero-figure::before { left: 34%; right: 0; }
+}
+
+/* ================================================================ ТЕЛЕФОН и планшет (≤ 900 px) — главный экран
+   Прокрутка разрешена. Сверху имя во всю ширину в две строки, под ним крупно человек,
+   внизу первого экрана — бейдж, заголовок, подводка и кнопки; ниже — три факта столбиком. */
+@media (max-width: 900px) {
+  :root {
+    --logo: 16px; --mark: 22px; --btn: 15px; --btn-h: 48px; --btn-pad: 0 18px; --hero-btn: 48px;
+    --h1: 36px; --lede: 16.5px; --badge: 13.5px; --stat: 15px;
+    --header-y: 16px; --header-x: 18px; --stats-x: 20px; --stats-y: 28px; --hero-gap: 36px;
+    --badge-mb: 14px; --lede-mt: 12px; --actions-mt: 20px; --actions-gap: 10px;
+    --icon-wide-w: 42px; --icon-wide-h: 24px;
+    /* часть фигуры, которая уходит под текст и растворяется */
+    --overlap: 96px;
+  }
+  html, body { height: auto; overflow: visible; overflow-y: auto; }
+  .page { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; overflow-x: clip; }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px;
+    padding: calc(var(--header-y) + env(safe-area-inset-top)) calc(var(--header-x) + env(safe-area-inset-right)) 8px calc(var(--header-x) + env(safe-area-inset-left));
+  }
+  .logo, .header-cta, .burger { position: relative; z-index: 80; }
+  .burger { display: block; }
+
+  /* меню на весь экран: подложка с размытием и колонка крупных пунктов */
+  .menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 40;
+    background: rgba(8, 8, 8, .42);
+    opacity: 0; visibility: hidden;
+    transition: opacity .28s, -webkit-backdrop-filter .28s, backdrop-filter .28s, visibility 0s linear .28s;
+  }
+  body.menu-open .menu-backdrop {
+    opacity: 1; visibility: visible;
+    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    transition: opacity .28s, -webkit-backdrop-filter .28s, backdrop-filter .28s;
+  }
+  .nav {
+    position: fixed; inset: 0; z-index: 45;
+    flex-direction: column; justify-content: center; align-items: stretch; gap: 12px;
+    padding: 96px calc(22px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));
+    padding-top: max(96px, calc(env(safe-area-inset-top) + 88px));
+    background: transparent;
+    opacity: 0; visibility: hidden;
+    transition: opacity .28s, visibility 0s linear .28s;
+  }
+  body.menu-open .nav { opacity: 1; visibility: visible; transition: opacity .28s; }
+  .nav-link, .nav-link--extra {
+    display: flex; justify-content: space-between; width: 100%; height: 56px; padding: 0 20px;
+    border-radius: 10px; background: rgba(20, 20, 22, .72); border-color: var(--line);
+    font-size: 19px;
+  }
+  body.menu-open { overflow: hidden; }
+  /* прокрутку окна держит html (у него overflow-y: auto), поэтому при открытом меню запираем и его */
+  html:has(body.menu-open) { overflow: hidden; }
+
+  /* первый экран */
+  .hero {
+    container-type: normal;
+    flex-direction: column; justify-content: flex-end; align-items: stretch;
+    min-height: calc(100svh - 72px - env(safe-area-inset-top));
+    padding: 6px 20px var(--hero-gap);
+    --name: calc((100vw - 2 * var(--header-x)) / var(--name-k));
+  }
+  .hero-name { position: relative; top: auto; flex: none; margin: 0 auto; }
+  .hero-figure {
+    position: relative; inset: auto; z-index: auto;
+    flex: 1 1 auto; min-height: max(260px, 50svh);
+    /* голова заходит на вторую строку имени — как планета у breaking перекрывает название */
+    margin: calc(var(--name) * -1) -20px calc(-1 * var(--overlap));
+  }
+  .hero-figure::before { top: -6%; width: 128%; left: -14%; right: auto; margin: 0; height: 100%; }
+  .hero-photo {
+    top: 0; height: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--overlap) - 24px), transparent calc(100% - 8px));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--overlap) - 24px), transparent calc(100% - 8px));
+  }
+
+  .hero-copy {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "badge" "title" "lede" "actions";
+  }
+  .lede { max-width: 100%; }
+  .hero-actions { margin-top: var(--actions-mt); }
+  .hero-btn { font-size: 16px; }
+
+  /* факты столбиком, по центру */
+  .stats {
+    flex-direction: column; align-items: center; gap: 16px;
+    padding: var(--stats-y) calc(var(--stats-x) + env(safe-area-inset-right)) calc(var(--stats-y) + env(safe-area-inset-bottom)) calc(var(--stats-x) + env(safe-area-inset-left));
+    text-align: center;
+  }
+  .stat { flex-direction: column; align-items: center; gap: 2px; white-space: normal; }
+  .stat-key { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .status { margin: 4px 0 0; font-size: 14px; }
+}
+
+/* узкий телефон: в логотипе остаются знак и AZRAUD — STORE и так огромно на первом экране, а пилюля WhatsApp и бургер не сжимаются */
+@media (max-width: 420px) {
+  .logo-store { display: none; }
+}
+
+@media (max-width: 560px) {
+  :root { --h1: 34px; --lede: 16px; --header-x: 16px; }
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .hero-figure { margin-left: -16px; margin-right: -16px; }
+  .hero-actions { flex-direction: column; }
+  .hero-btn { width: 100%; }
+  .hero-btn--light { justify-content: space-between; padding-left: 22px; }
+}
+/* самый узкий телефон (320 px): пилюля WhatsApp плотнее, чтобы не прилипать к логотипу */
+@media (max-width: 359px) {
+  :root { --btn-pad: 0 14px; }
+}
+/* низкий телефон (320×568, окно браузера внутри Instagram): фигура чуть ниже,
+   чтобы кнопка WhatsApp целиком помещалась в первый экран */
+@media (max-width: 900px) and (max-height: 620px) {
+  .hero-figure { min-height: max(220px, 43svh); }
+}
+
+/* ================================================================ появление (CSS, без GSAP) */
+.appear {
+  animation-duration: .9s;
+  animation-timing-function: var(--ease);
+  animation-delay: var(--delay, 0s);
+  animation-fill-mode: both;
+}
+.appear--scale { animation-name: in-scale; }
+.appear--soft { animation-name: in-soft; }
+.appear--mask { animation-name: in-mask; }
+.appear--pop { animation-name: in-pop; }
+.appear--btn { animation-name: in-btn; }
+.appear--side { animation-name: in-side; }
+.appear--stat { animation-name: in-stat; }
+/* анимация доиграла — снимаем её, чтобы работали наведения и переходы */
+.appear.is-in { animation: none; }
+
+.badge-star { animation: in-star .9s var(--ease) .28s both; }
+.headline em { animation: in-em 1.2s var(--ease) .72s both; }
+
+/* свечение проявляется вместе с фигурой */
+.hero-figure::before { animation: in-soft 1.2s var(--ease) .3s both; }
+
+@keyframes in-scale { from { opacity: 0; transform: scale(.84); } to { opacity: 1; transform: none; } }
+@keyframes in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes in-mask { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+@keyframes in-pop {
+  0% { opacity: 0; transform: scale(.9); }
+  70% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes in-btn { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes in-side { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes in-stat { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes in-star {
+  0% { opacity: 0; transform: scale(.2) rotate(-50deg); }
+  65% { opacity: 1; transform: scale(1.2) rotate(8deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes in-em { from { opacity: .35; filter: blur(4px); } to { opacity: 1; filter: none; } }
+
+/* ================================================================ без анимаций: всё на месте сразу */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .appear, .hero-photo, .hero h1 em, .badge-star { opacity: 1; transform: none; clip-path: none; filter: none; }
+}

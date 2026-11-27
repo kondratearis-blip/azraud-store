@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AZRAUD STORE — WhatsApp, маршрут в 2ГИС, новое</title>
+  <meta name="description" content="Оверсайз-одежда в Бишкеке: Киевская 137, каждый день 11:00–20:00. Написать в WhatsApp, проложить маршрут в 2ГИС, посмотреть новое и каталог. Доставка по Бишкеку и СНГ.">
+  <meta name="theme-color" content="#ececea">
+  <link rel="canonical" href="https://azraud-store.netlify.app/link.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="AZRAUD STORE">
+  <meta property="og:title" content="AZRAUD STORE — заходите примерить">
+  <meta property="og:description" content="Киевская 137, 11:00–20:00. Новое каждую неделю, заказ в WhatsApp, доставка по СНГ.">
+  <meta property="og:url" content="https://azraud-store.netlify.app/link.html">
+  <meta property="og:image" content="https://azraud-store.netlify.app/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/serif-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="link.css">
+  <!-- .js — скрипты работают; .anim — экран ждёт входа (boot → go → clean), только без «уменьшить движение».
+       Страховка: если link.js не загрузился и вход так и не начался — через 4 с снимаем .anim, чтобы не остался чёрный экран. -->
+  <script>(function(r){r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('anim');setTimeout(function(){if(!r.classList.contains('go'))r.classList.remove('anim')},4000)}})(document.documentElement)</script>
+</head>
+<body>
+  <a class="skip" href="#main">К кнопкам WhatsApp и 2ГИС</a>
+
+  <!-- фон: лента вещей; две копии ролика склеиваются плавным переходом в конце круга (механика C) -->
+  <div class="bg" aria-hidden="true">
+    <video id="bgVideoA" class="bg__video is-active" src="../../assets/video/rail.mp4" poster="../../assets/video/rail-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <video id="bgVideoB" class="bg__video" src="../../assets/video/rail.mp4" muted loop playsinline preload="auto"></video>
+  </div>
+
+  <!-- холст 1280×800: на ПК масштабируется целиком, на телефоне — колонка на один экран -->
+  <div class="stage">
+    <header class="top">
+      <a class="logo" href="../../index.html" aria-label="AZRAUD STORE — полный сайт магазина">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 20 4l16 32h-7.5L20 18.5 15.6 27H24l3 6H12.6L10.5 36Z"/></svg>
+        <span>AZRAUD <span class="logo__store">STORE</span></span>
+      </a>
+      <!-- шире 1160 px — строка в шапке; на 1160 и уже — чёрная панель под бургером справа сверху -->
+      <nav class="nav" id="menu" aria-label="Разделы и ссылки">
+        <a href="../../index.html#new"><span class="nav__num" aria-hidden="true">01</span>Новое</a>
+        <a href="../../index.html#catalog"><span class="nav__num" aria-hidden="true">02</span>Каталог</a>
+        <a href="../../index.html#look"><span class="nav__num" aria-hidden="true">03</span>Собери образ</a>
+        <a href="https://www.instagram.com/azraud.store/" target="_blank" rel="noopener"><span class="nav__num" aria-hidden="true">04</span>Instagram <span class="nav__arrow" aria-hidden="true">↗</span></a>
+        <a class="nav__extra" href="https://wa.me/996773955985?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20AZRAUD%20STORE." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="nav__extra" href="https://2gis.kg/bishkek/geo/70000001083863008" target="_blank" rel="noopener">Маршрут в 2ГИС <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+    </header>
+
+    <!-- табличка на витрине: приглашение, факты, две кнопки -->
+    <main class="plaque" id="main">
+      <div class="plaque__head">
+        <div class="plaque__row">
+          <p class="label reveal"><span>Одежда · Обувь · Оверсайз</span></p>
+          <p class="status reveal" data-status hidden><span><i class="status__dot" aria-hidden="true"></i><span data-status-text></span></span></p>
+        </div>
+        <h1 class="title">
+          <span class="title__line"><span>Заходите</span></span>
+          <span class="title__line title__line--em"><span><em>примерить</em></span></span>
+        </h1>
+      </div>
+      <div class="plaque__foot">
+        <p class="lead reveal"><span>Новое привозим каждую неделю. Примерить — на Киевской, заказать — в WhatsApp или Direct.</span></p>
+        <!-- факты: на ПК — строка через точку; на телефоне — полоска из трёх ячеек с подписями -->
+        <div class="facts-mask reveal">
+          <ul class="facts" aria-label="Магазин">
+            <li><span class="facts__key">Бишкек</span><span class="facts__value">Киевская 137</span></li>
+            <li><span class="facts__key">Каждый день</span><span class="facts__value">11:00–20:00</span></li>
+            <li><span class="facts__key">Доставка</span><span class="facts__value"><span class="facts__prefix">доставка </span>по СНГ</span></li>
+          </ul>
+        </div>
+        <div class="pills">
+          <a class="btn" href="https://wa.me/996773955985?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20AZRAUD%20STORE." target="_blank" rel="noopener"><span class="btn__label"><span class="btn__long">Написать в </span>WhatsApp</span><span class="btn__icon" aria-hidden="true">↗</span></a>
+          <a class="btn-ghost" href="https://2gis.kg/bishkek/geo/70000001083863008" target="_blank" rel="noopener"><span class="btn__label">Маршрут в 2ГИС</span></a>
+        </div>
+      </div>
+    </main>
+
+    <!-- вывеска: слово идёт через всю витрину — поверх таблички и ленты; буквы выходят сверху из-под маски -->
+    <p class="word" aria-hidden="true"><span class="m" style="--d:.5s"><span>A</span></span><span class="m" style="--d:.57s"><span>Z</span></span><span class="m" style="--d:.64s"><span>R</span></span><span class="m" style="--d:.71s"><span>A</span></span><span class="m" style="--d:.78s"><span>U</span></span><span class="m" style="--d:.85s"><span>D</span></span></p>
+  </div>
+
+  <!-- вход: чёрная шторка уезжает вверх -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__mark" viewBox="0 0 40 40"><path d="M4 36 20 4l16 32h-7.5L20 18.5 15.6 27H24l3 6H12.6L10.5 36Z"/></svg>
+  </div>
+
+  <!-- A (вход), B (бургер), C (видео) — в этом порядке; скрипт последним в <body>, после разметки видео -->
+  <script src="link.js"></script>
+</body>
+</html>

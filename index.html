@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- одна страница и для поиска, и для ссылки из шапки Instagram: магазин + «написать / маршрут» (спецификация 005) -->
+  <title>AZRAUD STORE — оверсайз в Бишкеке: каталог, WhatsApp, 2ГИС</title>
+  <meta name="description" content="Одежда и обувь оверсайз в Бишкеке: каталог с ценами, заказ в WhatsApp, маршрут в 2ГИС до Киевской 137. Каждый день 11:00–20:00, доставка по Бишкеку от 150 с и по СНГ.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://azraud-store.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="AZRAUD STORE">
+  <meta property="og:title" content="AZRAUD STORE — заходите примерить">
+  <meta property="og:description" content="Оверсайз в Бишкеке: Киевская 137, каждый день 11:00–20:00. Новое каждую неделю — каталог на сайте, заказ в WhatsApp, маршрут в 2ГИС, доставка по СНГ.">
+  <meta property="og:url" content="https://azraud-store.netlify.app/">
+  <meta property="og:image" content="https://azraud-store.netlify.app/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- карточка магазина для поиска и карт: только факты из specs/003-link-page и items.js -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "AZRAUD STORE",
+    "url": "https://azraud-store.netlify.app/",
+    "image": "https://azraud-store.netlify.app/assets/img/og.jpg",
+    "telephone": "+996773955985",
+    "address": { "@type": "PostalAddress", "streetAddress": "ул. Киевская, 137", "addressLocality": "Бишкек", "addressCountry": "KG" },
+    "openingHours": "Mo-Su 11:00-20:00",
+    "hasMap": "https://2gis.kg/bishkek/geo/70000001083863008",
+    "sameAs": ["https://www.instagram.com/azraud.store/"]
+  }
+  </script>
+  <!-- один шрифт на всё — 'AZ Wide' (Unbounded), спецификация 006: на первом экране нужны обе части, кириллица и латиница -->
+  <link rel="preload" href="assets/fonts/wide-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero/hero-collar.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- .js — скрипты работают; .anim — появление первого экрана стоит на паузе, пока не загрузятся шрифты
+       и не уйдёт заставка (boot → go → clean); без «уменьшить движение» -->
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+  <!-- библиотеки движения лежат в проекте: GSAP 3.13 (ScrollTrigger, Flip), Lenis, Matter.js -->
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/Flip.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/matter.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#new">К новым поступлениям</a>
+
+  <!-- шапка: логотип, разделы и внешние ссылки пилюлями, пилюля WhatsApp; до 900 px — WhatsApp + бургер,
+       меню на весь экран с размытием: 4 раздела + Instagram ↗, Маршрут в 2ГИС ↗, WhatsApp ↗ (внешние — в новой вкладке) -->
+  <header class="bar" data-bar>
+    <a class="bar__logo appear appear--soft" href="#top" aria-label="AZRAUD STORE — в начало">
+      <svg class="bar__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 20 4l16 32h-7.5L20 18.5 15.6 27H24l3 6H12.6L10.5 36Z"/></svg>
+      <span class="bar__word">AZRAUD</span><span class="bar__store">STORE</span>
+    </a>
+    <div class="menu-backdrop" data-menu-backdrop aria-hidden="true"></div>
+    <nav class="bar__nav" id="menu" aria-label="Разделы и ссылки">
+      <a class="appear appear--side" href="#new"><span class="menu__num" aria-hidden="true">01</span>Новое</a>
+      <a class="appear appear--side" href="#catalog"><span class="menu__num" aria-hidden="true">02</span>Каталог</a>
+      <a class="appear appear--side" href="#look"><span class="menu__num" aria-hidden="true">03</span>Образы</a>
+      <a class="appear appear--side" href="#store"><span class="menu__num" aria-hidden="true">04</span>Магазин</a>
+      <a class="menu__ext appear appear--side" href="https://www.instagram.com/azraud.store/" target="_blank" rel="noopener">Instagram <span class="menu__arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+      <a class="menu__ext menu__ext--map appear appear--side" href="https://2gis.kg/bishkek/geo/70000001083863008" target="_blank" rel="noopener"><span class="menu__label"><span class="menu__long">Маршрут в&nbsp;</span>2ГИС</span> <span class="menu__arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+      <a class="menu__wa" data-wa href="https://wa.me/996773955985?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20AZRAUD%20STORE." target="_blank" rel="noopener">Написать в WhatsApp <span class="menu__arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+    </nav>
+    <div class="bar__right">
+      <a class="bar__cta appear appear--pop" data-wa data-magnet href="https://wa.me/996773955985?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20AZRAUD%20STORE." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+      <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- первый экран = визитка (спецификация 005): огромное AZRAUD / STORE, перед ним человек в вещи магазина,
+         слева — бейдж, «Заходите / примерить» и подводка, справа — WhatsApp и 2ГИС, внизу — три факта со статусом
+         «открыто» и тихая ссылка к сайту. На ПК ровно один кадр (100dvh); на телефоне обе кнопки — в первом экране.
+         Прежняя визитка (link.html) теперь ведёт сюда. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <!-- огромное название — декоративный слой (буквы падают сверху, GSAP), читалкам доступен h1 -->
+        <p class="hero__name" aria-hidden="true" data-name>
+          <span class="hero__line"><span class="ch"><span>A</span></span><span class="ch"><span>Z</span></span><span class="ch"><span>R</span></span><span class="ch"><span>A</span></span><span class="ch"><span>U</span></span><span class="ch"><span>D</span></span></span>
+          <span class="hero__line hero__line--store"><span class="ch"><span>S</span></span><span class="ch"><span>T</span></span><span class="ch"><span>O</span></span><span class="ch"><span>R</span></span><span class="ch"><span>E</span></span></span>
+        </p>
+        <span class="hero__glow appear appear--soft" aria-hidden="true"></span>
+        <!-- коричневая куртка читается и на буквах, и на тёмном фоне; цвет фото не трогаем -->
+        <figure class="hero-photo appear appear--scale">
+          <span class="hero-photo__fig"><img src="assets/img/hero/hero-collar.webp" width="819" height="1400" alt="Парень в коричневой куртке с кожаным воротником из AZRAUD STORE" fetchpriority="high" decoding="async"></span>
+        </figure>
+        <div class="hero__copy">
+          <p class="badge appear appear--pop"><svg class="badge-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0Z"/></svg><span>Новое каждую неделю</span></p>
+          <h1 id="hero-title">
+            <span class="headline-line"><span class="appear appear--mask">Заходите</span></span>
+            <span class="headline-line"><span class="appear appear--mask"><em>примерить</em></span></span>
+          </h1>
+          <p class="lede appear appear--soft">Одежда и&nbsp;обувь оверсайз. Примерить&nbsp;— на&nbsp;Киевской, заказать&nbsp;— в&nbsp;WhatsApp или&nbsp;Direct.</p>
+        </div>
+        <!-- светлая — WhatsApp с широкой стрелкой, контурная — маршрут в 2ГИС (последняя кнопка на шкале входа) -->
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn--light appear appear--btn" data-wa data-magnet href="https://wa.me/996773955985?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20AZRAUD%20STORE." target="_blank" rel="noopener">
+            <span>Написать в&nbsp;WhatsApp</span>
+            <svg class="hero-btn-icon" viewBox="0 0 45 24" aria-hidden="true"><rect width="45" height="24" rx="12"/><path d="M15 12h14m-5-5 5 5-5 5"/></svg>
+          </a>
+          <a class="hero-btn hero-btn--ghost appear appear--btn" data-magnet href="https://2gis.kg/bishkek/geo/70000001083863008" target="_blank" rel="noopener">Маршрут в&nbsp;2ГИС</a>
+        </div>
+      </div>
+      <!-- нижняя строка: три факта (приходят последними: 1,12 / 1,28 / 1,44 с) и тихая ссылка вниз, к сайту -->
+      <div class="hero__foot">
+        <ul class="stats" aria-label="Магазин коротко">
+          <li class="stat appear appear--stat"><span class="stat-key">Бишкек</span> <span class="stat-value">Киевская&nbsp;137</span></li>
+          <li class="stat appear appear--stat">
+            <span class="stat-key">Каждый день</span> <span class="stat-value">11:00–20:00</span>
+            <span class="status" data-status hidden><i class="status-dot" aria-hidden="true"></i><span data-status-text></span></span>
+          </li>
+          <li class="stat appear appear--stat"><span class="stat-key">Доставка</span> <span class="stat-value">по&nbsp;Бишкеку от&nbsp;150&nbsp;с, по&nbsp;СНГ</span></li>
+        </ul>
+        <a class="hero-more appear appear--soft" href="#new">Новое и&nbsp;каталог <span class="hero-more__arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee__track" data-marquee-track>
+        <span>Новое каждую неделю</span><i>оверсайз</i><span class="marquee__outline">Baggy</span><i>crop</i><span>Киевская 137</span><i>доставка по СНГ</i><span class="marquee__outline">Azraud</span><i>11:00–20:00</i>
+      </div>
+    </div>
+
+    <section class="drop" id="new" aria-labelledby="new-title">
+      <div class="drop__pin" data-drop-pin>
+        <div class="drop__track" data-drop-track>
+          <header class="drop__intro">
+            <p class="label" data-reveal="words">Свежие посты из Instagram</p>
+            <h2 class="title" id="new-title" data-reveal="chars">Новое <em>поступление</em></h2>
+            <p class="drop__hint" data-reveal="words">Листайте вниз — вещи поедут вбок. Нажмите на любую, чтобы выбрать цвет и размер.</p>
+            <span class="drop__arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12h17M13.5 5l7 7-7 7"/></svg></span>
+          </header>
+          <ol class="drop__list" data-drop-list></ol>
+          <a class="drop__end" href="#catalog" data-cursor="Каталог">
+            <span class="drop__end-text">Весь каталог</span>
+            <span class="drop__end-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="drop__progress" aria-hidden="true"><span data-drop-progress></span></div>
+      </div>
+    </section>
+
+    <section class="manifest is-grey" aria-label="О магазине">
+      <p class="manifest__text" data-scrub>Оверсайз — это не «на размер больше». Это крой, в котором удобно жить: широкое плечо, свободная штанина, ткань, которая держит форму. Мы отбираем такие вещи сами, привозим каждую неделю и <em>показываем в Instagram раньше, чем они доезжают до вешалки.</em></p>
+      <!-- лукбук: ролик из фото магазина; две копии видео склеиваются плавным переходом в конце круга -->
+      <figure class="film" data-film data-reveal="film">
+        <video id="bgVideoA" class="film__video is-active" src="assets/video/lookbook.mp4" poster="assets/video/lookbook-poster.jpg" muted playsinline autoplay loop preload="auto" aria-hidden="true"></video>
+        <video id="bgVideoB" class="film__video" src="assets/video/lookbook.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
+        <span class="film__curtain" aria-hidden="true"></span>
+        <figcaption class="film__caption"><span class="label">Лукбук</span><span class="label">куртки · худи · baggy</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="label" data-reveal="words">Всё, что сейчас в магазине</p>
+          <h2 class="title" id="catalog-title" data-reveal="chars">Каталог <em>по разделам</em></h2>
+        </div>
+        <div class="filters" data-filters aria-label="Раздел каталога"></div>
+      </header>
+      <ul class="grid" data-grid></ul>
+    </section>
+
+    <section class="look is-grey" id="look" aria-labelledby="look-title">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="label" data-reveal="words">Верх и низ</p>
+          <h2 class="title" id="look-title" data-reveal="chars">Собери <em>образ</em></h2>
+        </div>
+        <p class="look__hint" data-reveal="words">Крутите барабаны или листайте стрелками. Образ уйдёт в WhatsApp одним сообщением — продавец проверит размеры и наличие.</p>
+      </header>
+      <div class="look__stage">
+        <div class="look__slot" data-slot="top">
+          <div class="reel" data-reel><div class="reel__strip" data-strip></div></div>
+          <div class="look__bar">
+            <button class="look__arrow" type="button" data-step="-1" aria-label="Предыдущий верх"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12h-17M10.5 5l-7 7 7 7"/></svg></button>
+            <p class="look__name" aria-live="polite"><span data-slot-name></span><span class="look__price" data-slot-price></span></p>
+            <button class="look__arrow" type="button" data-step="1" aria-label="Следующий верх"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12h17M13.5 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="look__plus" aria-hidden="true">+</div>
+        <div class="look__slot" data-slot="bottom">
+          <div class="reel" data-reel><div class="reel__strip" data-strip></div></div>
+          <div class="look__bar">
+            <button class="look__arrow" type="button" data-step="-1" aria-label="Предыдущий низ"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12h-17M10.5 5l-7 7 7 7"/></svg></button>
+            <p class="look__name" aria-live="polite"><span data-slot-name></span><span class="look__price" data-slot-price></span></p>
+            <button class="look__arrow" type="button" data-step="1" aria-label="Следующий низ"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12h17M13.5 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="look__total">
+          <button class="spin" type="button" data-spin data-magnet>
+            <span class="spin__label">Крутить</span>
+            <span class="spin__ring" aria-hidden="true"></span>
+          </button>
+          <p class="label">Образ целиком</p>
+          <p class="look__sum" data-look-sum aria-live="polite"></p>
+          <a class="button button--full" data-look-order target="_blank" rel="noopener">Заказать образ <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <header class="section-head">
+        <p class="label" data-reveal="words">Без корзины и регистрации</p>
+        <h2 class="title" id="how-title" data-reveal="chars">Как <em>заказать</em></h2>
+      </header>
+      <ol class="steps">
+        <li><span class="steps__line" aria-hidden="true"></span><span class="steps__num" data-reveal="letters">01</span><h3 data-reveal="words">Выберите вещь</h3><p data-reveal="words">Откройте карточку, отметьте цвет и размер. Не уверены в размере&nbsp;— напишите рост и вес.</p></li>
+        <li><span class="steps__line" aria-hidden="true"></span><span class="steps__num" data-reveal="letters">02</span><h3 data-reveal="words">Напишите в WhatsApp</h3><p data-reveal="words">Кнопка сама соберёт сообщение с названием, цветом и размером. Ответим, есть ли в наличии.</p></li>
+        <li><span class="steps__line" aria-hidden="true"></span><span class="steps__num" data-reveal="letters">03</span><h3 data-reveal="words">Примерьте или получите</h3><p data-reveal="words">Заберите на Киевской&nbsp;137 или закажите доставку: по Бишкеку от&nbsp;150&nbsp;с, в регионы 250–350&nbsp;с, по СНГ&nbsp;— по адресу.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot is-grey" id="store">
+    <div class="foot__grid">
+      <div>
+        <p class="label">Магазин</p>
+        <p class="foot__big" data-reveal="words">Киевская 137</p>
+        <p class="foot__muted" data-reveal="words">Каждый день 11:00–20:00</p>
+      </div>
+      <div>
+        <p class="label">Заказ</p>
+        <p><a class="foot__link" data-wa href="https://wa.me/996773955985" target="_blank" rel="noopener">WhatsApp +996 773 955 985</a></p>
+        <p><a class="foot__link" href="https://www.instagram.com/azraud.store/" target="_blank" rel="noopener">Instagram @azraud.store</a></p>
+        <p><a class="foot__link" href="https://2gis.kg/bishkek/geo/70000001083863008" target="_blank" rel="noopener">Маршрут в 2ГИС</a></p>
+      </div>
+    </div>
+    <!-- буквы и метки падают сверху и складываются в кучу (Matter.js); без анимаций — просто слово -->
+    <div class="pile" data-pile data-cursor="Бросайте">
+      <p class="pile__word" data-pile-static aria-hidden="true">AZRAUD</p>
+      <p class="label pile__hint" data-pile-hint>Буквы можно хватать и бросать</p>
+    </div>
+  </footer>
+
+  <div class="sheet" data-sheet hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <article class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" data-lenis-prevent>
+      <button class="sheet__close" type="button" data-close aria-label="Закрыть">Закрыть <span aria-hidden="true">×</span></button>
+      <div class="sheet__gallery" data-gallery data-lenis-prevent></div>
+      <div class="sheet__info" data-lenis-prevent>
+        <p class="label" data-sheet-section></p>
+        <h2 class="sheet__title" id="sheet-title" data-sheet-title></h2>
+        <p class="sheet__price" data-sheet-price></p>
+        <p class="sheet__about" data-sheet-about></p>
+        <fieldset class="pick">
+          <legend class="label">Цвет</legend>
+          <div class="pick__row" data-colors></div>
+        </fieldset>
+        <fieldset class="pick">
+          <legend class="label">Размер <span data-size-note></span></legend>
+          <div class="pick__row" data-sizes></div>
+        </fieldset>
+        <dl class="sheet__meta">
+          <div><dt>Сезон</dt><dd data-sheet-season></dd></div>
+          <div><dt>Цена</dt><dd data-sheet-date></dd></div>
+        </dl>
+        <a class="button button--full" data-order target="_blank" rel="noopener">Заказать в WhatsApp <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></span></a>
+        <a class="sheet__post" data-post target="_blank" rel="noopener">Пост в Instagram <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.5h9.5V16M17.5 6.5 6 18"/></svg></a>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

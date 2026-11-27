@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Визитка и главная — одна страница (спецификация 005): link.html только перенаправляет на главную.
+       Ссылки вида link.html#catalog ведут на /#catalog. Прежняя визитка — raw/backup/site-v3-2026-10-21. -->
+  <title>AZRAUD STORE — переход на сайт</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://azraud-store.netlify.app/">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <!-- сразу, до отрисовки: на главную с тем же #якорем, без записи в историю (кнопка «назад» не вернёт сюда) -->
+  <script>location.replace('./' + location.hash);</script>
+  <!-- без JS — обновление страницы. В <noscript>: иначе обновление сработает поверх перехода со скриптом
+       и потеряет #якорь -->
+  <noscript><meta http-equiv="refresh" content="0; url=./"></noscript>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- как на главной (спецификация 006): шрифт 'AZ Wide' и белый тату-узор на тёмном; заодно греют кэш для главной -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <style>
+    html, body { height: 100%; margin: 0; color: #f3f2ef; }
+    html { background: #0b0b0c url(assets/img/tattoo/bg-on-dark.svg) 0 0 / 640px 640px repeat; }
+    body { display: grid; place-content: center; gap: 18px; padding: 24px; text-align: center; font: 400 15px/1.55 'AZ Wide', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.01em; font-synthesis: none; }
+    p { margin: 0; color: #a5a49f; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; font-weight: 500; }
+    a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #f3f2ef; color: #0b0b0c; text-decoration: none; font-weight: 500; }
+    a:focus-visible { outline: 2px solid #f3f2ef; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <p>AZRAUD STORE · Бишкек</p>
+  <a href="./">Перейти на сайт AZRAUD STORE</a>
+</body>
+</html>
